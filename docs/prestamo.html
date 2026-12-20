@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+            content="default-src 'self';
+                    img-src 'self'; 
+                    style-src 'self';
+                    base-uri 'self';
+                    form-action 'self'">
+
+    <meta name="description"
+            content="Formulario de solicitud de préstamo a domicilio de la Biblioteca 
+            Universitaria: datos del usuario, del libro y condiciones.">
+    <meta name="author" content="Equipo 01 — 4GS121 (Abdel Ramos, Carlos Reina, José Ureña)">
+
+    <title>Solicitar Préstamo | Biblioteca Universitaria</title>
+
+    <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/tablas.css">
+    <link rel="stylesheet" href="assets/css/formularios.css">
+    <link rel="stylesheet" href="assets/css/lab04.css">
+    <script src="assets/js/menu.js" defer></script>
+</head>
+
+<body>
+    <a href="#contenido">Saltar al contenido</a>
+
+    <header id="inicio">
+        <img src="assets/img/logo-biblioteca.svg" alt="" width="64" height="64">
+
+        <hgroup>
+            <h1>Solicitar un préstamo</h1>
+            <p>Biblioteca Universitaria</p>
+        </hgroup>
+
+        <!-- Mis datos: siempre arriba, nunca en el pie-->
+        <p>
+            Equipo 01 - Grupo 4GS121 <br>
+            Abdel Ramos · 4GS121-09<br>
+            Carlos Reina · 4GS121-10<br>
+            José Ureña · 4GS121-14   
+        </p>
+    </header>
+
+    <nav id="menu" aria-label="Secciones de esta página">
+        <h2>La biblioteca</h2>
+        <ul>
+            <li><a href="index.html">Préstamo a domicilio</a></li>
+        </ul>
+    </nav>
+        
+    <main id="contenido">
+      <p>
+        Complete el formulario para solicitar un libro de la Colección General.<br>
+        Los campos marcados con * son obligatorios.
+      </p>
+
+      <form action="/api/prestamos" method="post" name="solicitud-prestamo" autocomplete="on">
+
+        <fieldset>
+          <legend>Datos del usuario</legend>
+
+          <label for="nombre">Nombre completo *</label>
+          <input id="nombre" name="nombre" type="text"
+                 autocomplete="name" minlength="5" maxlength="60" required>
+
+          <label for="codigo">Código de usuario *</label>
+          <input id="codigo" name="codigo" type="text"
+                 pattern="[0-9]{8}"
+                 title="Ocho dígitos, sin guiones ni espacios"
+                 inputmode="numeric"
+                 aria-describedby="ayuda-codigo" required>
+          <p id="ayuda-codigo">Escríbalo con ocho dígitos, sin guiones ni espacios.</p>
+
+          <label for="correo">Correo institucional *</label>
+          <input id="correo" name="correo" type="email"
+                 pattern=".+@utp\.ac\.pa"
+                 title="Debe terminar en @utp.ac.pa"
+                 autocomplete="email"
+                 aria-describedby="ayuda-correo" required>
+          <p id="ayuda-correo">Debe terminar en @utp.ac.pa, por ejemplo nombre.apellido@utp.ac.pa.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>El libro</legend>
+
+          <label for="titulo">Título *</label>
+          <input id="titulo" name="titulo" type="text" list="titulos"
+                 aria-describedby="ayuda-titulo" required>
+          <p id="ayuda-titulo">Puede elegir uno de la lista o escribir el título completo.</p>
+
+          <datalist id="titulos">
+            <option value="Clean Code">
+            <option value="Eloquent JavaScript">
+            <option value="HTML and CSS: Design and Build Websites">
+            <option value="Fundamentos de bases de datos">
+            <option value="Ingeniería de software">
+          </datalist>
+
+          <fieldset>
+            <legend>Ejemplar *</legend>
+            <input id="ej-1" name="ejemplar" type="radio" value="e1" disabled
+                   aria-describedby="ayuda-ej1">
+            <label for="ej-1">e.1</label>
+            <input id="ej-2" name="ejemplar" type="radio" value="e2" required>
+            <label for="ej-2">e.2</label>
+            <input id="ej-3" name="ejemplar" type="radio" value="e3">
+            <label for="ej-3">e.3</label>
+            <p id="ayuda-ej1">El e.1 no se presta: se reserva para consulta en sala.</p>
+          </fieldset>
+
+          <label for="retiro">Fecha de retiro *</label>
+          <input id="retiro" name="retiro" type="date"
+                 min="2026-12-17"
+                 aria-describedby="ayuda-retiro" required>
+          <p id="ayuda-retiro">El libro se retira a partir del 17 de diciembre de 2026.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend>Condiciones</legend>
+
+          <input id="sin-adeudos" name="sin_adeudos" type="checkbox" value="si" required>
+          <label for="sin-adeudos">Declaro que no tengo adeudos ni multas *</label>
+
+          <input id="reglamento" name="reglamento" type="checkbox" value="si" required>
+          <label for="reglamento">Acepto las
+            <a href="index.html#renovaciones">condiciones de renovación</a> *</label>
+
+          <label for="observaciones">Observaciones (opcional)</label>
+          <textarea id="observaciones" name="observaciones" rows="4"
+                    maxlength="300" aria-describedby="ayuda-observaciones"></textarea>
+          <p id="ayuda-observaciones">Máximo 300 caracteres.</p>
+        </fieldset>
+
+        <p>
+          <button type="submit">Solicitar el préstamo</button>
+          <button type="reset">Borrar el formulario</button>
+        </p>
+      </form>
+    </main>
+
+    <footer>
+        <address>
+            <strong>Biblioteca Universitaria</strong><br>
+            Avenida Central, Santiago de Veraguas, Panamá<br>
+            <a href="tel:+5079980000">+507 998-0000</a><br>
+            <a href="mailto:biblioteca@ejemplo.edu">biblioteca@ejemplo.edu</a>
+        </address>
+
+        <p>
+            Ultima actualización:
+            <time datetime="2026-11-21">21 de noviembre de 2026</time>.
+        </p>
+        
+        <p>
+            Los datos presentados en este sitio son ficticios con fines académicos.
+        </p>
+
+        <p><a href="#inicio">Volver arriba</a></p>
+
+    </footer>
+</body>
+
+</html> 
+
+
+
+

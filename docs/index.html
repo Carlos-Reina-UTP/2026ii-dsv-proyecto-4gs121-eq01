@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy"
+            content="default-src 'self';
+                    img-src 'self'; 
+                    style-src 'self';
+                    base-uri 'self';
+                    form-action 'self'">
+
+    <meta name="description"
+            content="Servicio de formulario para préstamo a domicilio de la Biblioteca Universitaria: 
+            condiciones, horarios y consulta de catálogo.">
+    <meta name="author" content="Equipo 01 — 4GS121 (Abdel Ramos, Carlos Reina, José Ureña)">
+
+    <title>Préstamo a domicilio | Biblioteca Universitaria</title>
+
+    <link rel="icon" href="assets/img/logo-biblioteca.svg" type="image/svg+xml">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/tablas.css">
+    <link rel="stylesheet" href="assets/css/formularios.css">
+    <link rel="stylesheet" href="assets/css/lab04.css">
+    <script src="assets/js/menu.js" defer></script>
+</head>
+
+<body>
+    <a href="#contenido">Saltar al contenido</a>
+
+    <header id="inicio">
+        <img src="assets/img/logo-biblioteca.svg" alt="" width="64" height="64">
+
+        <hgroup>
+            <h1>Préstamos a domicilio</h1>
+            <p>Biblioteca Universitaria</p>
+        </hgroup>
+
+        <!-- Mis datos: siempre arriba, nunca en el pie-->
+        <p>
+            Equipo 01 - Grupo 4GS121 <br>
+            Abdel Ramos · 4GS121-09<br>
+            Carlos Reina · 4GS121-10<br>
+            José Ureña · 4GS121-14   
+        </p>
+    </header>
+
+    <nav id="menu" aria-label="Secciones de esta página">
+        <h2>La biblioteca</h2>
+        <ul>
+            <li><a href="index.html">Préstamo a domicilio</a></li>
+        </ul>
+    </nav>
+        
+    <main id="contenido">
+        <section id="servicio">
+            <h2>Servicio de préstamo a domicilio</h2>
+            <p>
+                El <dfn>préstamo a domicilio</dfn> permite llevar a casa los libros de la <strong>Colección General</strong> para 
+                revisarlos, estudiar o investigar fuera de la biblioteca. Quien recibe un libro en préstamo se hace responsable de su 
+                buen uso y de devolverlo en el tiempo acordado.
+            </p>
+        </section>
+
+        <section id="ejemplares">
+            <h2>Qué ejemplares se prestan</h2>
+            <p>
+                Cada título de la Colección General tiene varios ejemplares, numerados <abbr title="ejemplar">e.</abbr>1, e.2, e.3 y 
+                así sucesivamente:
+            </p>
+
+            <ul>
+                <li><strong>e.1</strong>: se queda en la biblioteca, para consulta en sala.</li>
+                <li><strong>e.2 en adelante</strong>: disponibles para préstamos a domicilio.</li>
+            </ul>    
+        </section>
+
+        <section id="renovaciones">
+            <h2>Cómo se renueva un préstamo</h2>
+
+            <p>
+                Los libros prestados se cargan en tu cuenta de usuario. Puedes renovarlos:
+            </p>
+            
+            <ol>
+                <li>Hasta <strong>tres veces</strong> cada préstamo.</li>
+                <li>Siempre que <strong>no tengas adeudos ni multas</strong> pendientes.</li>
+            </ol>
+        </section>
+
+        <section id="reglamento">
+            <h2>De dónde salen estas reglas</h2>
+
+            <blockquote cite="https://sistemadebibliotecas.utp.ac.pa/reglamento-de-sistema-de-bibliotecas">
+                <p>
+                    Se cargarán a la cuenta del usuario solicitante los libros prestados y podrá renovarlos hasta tres veces, siempre y 
+                    cuando no mantenga adeudo o multas.
+                </p>
+            </blockquote>
+            <p>
+                Fuente:
+                <a href="https://sistemadebibliotecas.utp.ac.pa/reglamento-de-sistema-de-bibliotecas" target="_blank"
+                rel="noopener noreferrer"><cite>Reglamento de Servicios Bibliotecarios del Sistema de Bibliotecas</cite></a>, 
+                Universidad Tecnológica de Panamá (abre en otra página).
+            </p>
+        </section>
+        <aside>
+            <h2>Antes de pedir un libro</h2>
+            <p>
+                Consulta en el <a href="catalogo.html">catálogo</a> si hay ejemplares disponibles a domicilio y revisa en
+                «Mis préstamos» que no tengan devoluciones pendientes.
+            </p>
+        </aside>
+    </main>
+
+    
+
+    <footer>
+        <address>
+            <strong>Biblioteca Universitaria</strong><br>
+            Avenida Central, Santiago de Veraguas, Panamá<br>
+            <a href="tel:+5079980000">+507 998-0000</a><br>
+            <a href="mailto:biblioteca@ejemplo.edu">biblioteca@ejemplo.edu</a>
+        </address>
+
+        <p>
+            Última actualización:
+            <time datetime="2026-11-21">21 de noviembre de 2026</time>.
+        </p>
+        
+        <p>
+            Proyecto académico del curso de Desarrollo de Software V, Universidad Tecnológica de Panamá, Centro Regional de Veraguas.
+            El catálogo, los prestamos y los datos de contacto son ficticios. 
+        </p>
+
+        <p><a href="#inicio">Volver arriba</a></p>
+
+    </footer>
+</body>
+
+</html> 
+
+
+
+
