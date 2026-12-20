@@ -59,6 +59,8 @@ async function cargarCatalogo() {
       throw new Error(`el servidor respondió ${respuesta.status}`);
     }
     const datos = await respuesta.json();
+    const parrafo = document.querySelector("#actualizacion-catalogo");
+    parrafo.replaceChildren("Catálogo actualizado el ", crearFecha(datos.actualizado),".");
     const filas = datos.libros.map((libro, i) => crearFilaLibro(libro, i + 1));
     cuerpoCatalogo.replaceChildren(...filas);
     estadoCatalogo.textContent = "";       // Todo bien: el estado se oculta solo
