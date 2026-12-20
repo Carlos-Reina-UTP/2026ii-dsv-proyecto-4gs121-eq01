@@ -1,0 +1,87 @@
+/* creditos.css — Página de créditos (RC1)*/
+.equipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--e2);
+}
+
+.equipo article {
+  padding: var(--e2);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--primario);
+  border-radius: var(--radio);
+}
+
+.equipo h3 {
+  margin-top: 0;
+  margin-bottom: var(--e1);
+}
+
+.codigo-lista {
+  margin: 0 0 var(--e1);
+  color: var(--texto-suave);
+  font-weight: 700;
+}
+
+/* Datos del proyecto en lista de definiciones.*/
+dt {
+  margin-top: var(--e2);
+  font-weight: 700;
+}
+
+dd {
+  margin-left: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Sobre el proyecto: datos en una tarjeta */
+dl {
+  margin: 0;
+  padding: var(--e2);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+
+dt {
+  margin-top: var(--e2);
+  color: var(--texto-suave);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+dt:first-of-type {
+  margin-top: 0;
+}
+
+dd {
+  margin: var(--e1) 0 0;
+  overflow-wrap: anywhere;
+}
+
+/* Fuentes y licencias: una barra de acento a la izquierda de cada nota */
+#fuentes p {
+  padding-left: var(--e2);
+  border-left: 4px solid var(--acento);
+}
+
+/* Desde 48em, etiqueta y dato en dos columnas */
+@media (width >= 48em) {
+  dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: var(--e2) var(--e3);
+  }
+
+  dt,
+  dt:first-of-type {
+    margin-top: 0;
+  }
+
+  dd {
+    margin: 0;
+  }
+}

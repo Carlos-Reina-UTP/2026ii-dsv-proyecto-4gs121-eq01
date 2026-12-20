@@ -99,6 +99,8 @@
    h1, h2, h3,legend, caption {font-family: var(--fuente-titulo);}
    h2 {font-size: clamp(1.25rem, 1rem + 1.5vw, 1.75rem);}
 
+   a {color: var(--primario);}
+   img {max-width: 100%; height: auto;}
 /* ---------------------------------------------------------------------
    4. Enlace para saltar al contenido y foco visible
    --------------------------------------------------------------------- */
@@ -165,7 +167,7 @@
    nav {
       padding: var(--e2);
       background-color: var(--superficie);
-      border-bottom: var(--borde);
+      border-bottom: 1px solid var(--borde);
    }
 
    nav h2 {
